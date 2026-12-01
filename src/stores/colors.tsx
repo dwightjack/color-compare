@@ -2,15 +2,20 @@ import { type ParentProps, createContext, createUniqueId, useContext, createStor
 
 export const formats = ['hex', 'rgb', 'hsl', 'oklab', 'oklch'] as const;
 export type Format = (typeof formats)[number];
+export interface Color {
+	id: string;
+	code: string;
+}
 
 export function createColorStore() {
+	console.log('sss');
 	const [state, setState] = createStore({
 		colors: [
 			{
 				id: createUniqueId(),
 				code: '#bb3e3e',
 			},
-		],
+		] as Color[],
 		format: 'hex' as Format,
 	});
 
@@ -33,10 +38,10 @@ export function createColorStore() {
 			},
 
 			remove(id: string) {
-				setState(({ colors }) => {
-					const idx = colors.findIndex((color) => (color.id = id));
+				setState((draft) => {
+					const idx = draft.colors.findIndex((color) => color.id === id);
 					if (idx !== -1) {
-						colors.splice(idx);
+						draft.colors.splice(idx, 1);
 					}
 				});
 			},
