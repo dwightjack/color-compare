@@ -18,7 +18,7 @@
 		"dev": "vite",
 		"lint:fix": "oxlint . --fix && oxfmt",
 		"lint": "oxlint . && oxfmt --check",
-		"build": "tsc && vite build",
+		"build": "panda codegen && tsc && vite build",
 		"preview": "vite preview"
 	},
 	"dependencies": {
